@@ -57,7 +57,7 @@ const PatientLayout: FC<PatientLayoutProps> = ({ children }) => {
           </button>
           <div className="pt-3 mt-2 border-t border-slate-200/70">
             <p className="text-[11px] text-slate-400 leading-relaxed px-1">
-              AI analysis is informational only. Always consult a licensed physician.
+              AI analysis is informational only. 
             </p>
           </div>
         </div>
