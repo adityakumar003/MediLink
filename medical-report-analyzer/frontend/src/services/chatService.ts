@@ -11,6 +11,16 @@ export async function getConversation(otherUserId: string): Promise<ChatMessage[
 }
 
 export function buildChatWebSocketUrl(token: string): string {
-  const protocol = window.location.protocol === 'https:' ? 'wss' : 'ws'
-  return `${protocol}://${window.location.host}/chat/ws?token=${encodeURIComponent(token)}`
+    const configuredBaseUrl = (
+        import.meta.env.VITE_API_URL
+        || import.meta.env.VITE_API_BASE_URL
+        || ''
+    ).trim().replace(/\/+$/, '');
+
+    const baseUrl = configuredBaseUrl || window.location.origin;
+
+    const protocol = baseUrl.startsWith('https://') ? 'wss' : 'ws';
+    const host = baseUrl.replace(/^https?:\/\//, '');
+
+    return `${protocol}://${host}/chat/ws?token=${encodeURIComponent(token)}`;
 }
