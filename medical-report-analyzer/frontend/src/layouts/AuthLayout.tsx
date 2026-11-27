@@ -21,7 +21,7 @@ const AuthLayout: FC<AuthLayoutProps> = ({ children, title, subtitle }) => (
       </div>
       <div className="card-elevated">{children}</div>
       <p className="text-center text-xs text-slate-400 mt-6">
-        MedReport AI — For informational purposes only. Not a substitute for professional medical advice.
+        MedReport AI — For informational purposes only.
       </p>
     </div>
   </div>
